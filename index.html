@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Gravações para treinamento de IA — como funciona</title>
+    <meta name="description" content="Entenda como funcionam as gravações do dia a dia usadas no treinamento de inteligência artificial: modalidades, o que você precisa e pagamento de até R$ 60,00 por hora." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gravações para treinamento de IA — como funciona" />
+    <meta property="og:description" content="Grave tarefas do seu dia a dia com o celular e receba por hora de gravação, até R$ 60,00 conforme a modalidade. Veja as modalidades, o passo a passo e o que você precisa." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Gravações para treinamento de IA — como funciona" />
+    <meta name="twitter:description" content="Grave tarefas do seu dia a dia com o celular e receba por hora de gravação, até R$ 60,00 conforme a modalidade." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f2f5f4;
+        --surface: #ffffff;
+        --surface-2: #e7edeb;
+        --ink: #152630;
+        --ink-soft: #43565f;
+        --line: #d3ddda;
+        --gold: #a97e14;
+        --gold-strong: #8f6a0d;
+        --gold-soft: #f3e5bd;
+        --slate: #54687a;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e161c;
+          --surface: #16222b;
+          --surface-2: #1d2c37;
+          --ink: #e9efec;
+          --ink-soft: #a9bab2;
+          --line: #2b3d47;
+          --gold: #d9ab3c;
+          --gold-strong: #e5ba55;
+          --gold-soft: #3a2f14;
+          --slate: #93a9ba;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 {
+        font-family: "Archivo", "Public Sans", system-ui, sans-serif;
+        line-height: 1.15;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      p { margin: 0; }
+      img { display: block; max-width: 100%; }
+      a { color: var(--gold-strong); }
+
+      .wrap {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        padding: 48px 0 40px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 5.2vw, 3.1rem);
+        font-weight: 800;
+        max-width: 12em;
+      }
+      .hero .lead {
+        margin-top: 18px;
+        font-size: 1.125rem;
+        color: var(--ink-soft);
+        max-width: 34em;
+      }
+      .pay {
+        margin-top: 26px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .pay .value {
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.7rem, 4vw, 2.3rem);
+        color: var(--gold-strong);
+        white-space: nowrap;
+      }
+      .pay .label {
+        color: var(--ink-soft);
+        font-size: 1rem;
+      }
+      .hero-actions {
+        margin-top: 28px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn-primary { background: var(--ink); color: var(--bg); }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn:focus-visible, summary:focus-visible, a:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .hero-photos {
+        position: relative;
+        min-height: 340px;
+      }
+      .photo-main {
+        width: min(78%, 330px);
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+      .photo-second {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: min(52%, 220px);
+        aspect-ratio: 236 / 272;
+        object-fit: cover;
+        border-radius: var(--radius);
+        border: 6px solid var(--bg);
+      }
+      .photo-tag {
+        position: absolute;
+        left: 0;
+        bottom: 6px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        max-width: 210px;
+        line-height: 1.4;
+      }
+      .photo-tag strong { color: var(--ink); display: block; font-size: 0.95rem; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 44px 0; }
+      section + section { border-top: 1px solid var(--line); }
+      .section-head { max-width: 640px; }
+      .section-head h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 700; }
+      .section-head p { margin-top: 10px; color: var(--ink-soft); }
+
+      /* Modalidades */
+      .mod-list {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .mod {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+      .mod h3 { font-size: 1.125rem; font-weight: 700; }
+      .mod p { margin-top: 8px; color: var(--ink-soft); font-size: 0.98rem; }
+      .mod .examples {
+        margin-top: 12px;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+      }
+      .mod .examples span {
+        display: inline-block;
+        background: var(--surface-2);
+        border-radius: 999px;
+        padding: 3px 10px;
+        margin: 0 6px 6px 0;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      /* Como funciona */
+      .steps {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        counter-reset: step;
+        list-style: none;
+        padding: 0;
+      }
+      .steps li {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+      .steps .num {
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: 1.6rem;
+        color: var(--gold);
+        line-height: 1;
+      }
+      .steps h3 { font-size: 1.02rem; font-weight: 700; margin-top: 12px; }
+      .steps p { margin-top: 6px; font-size: 0.95rem; color: var(--ink-soft); }
+      .app-note {
+        margin-top: 16px;
+        background: var(--gold-soft);
+        border-radius: var(--radius);
+        padding: 20px 22px;
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .app-note .app-badge {
+        flex: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--ink);
+        color: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: 1.25rem;
+        line-height: 1;
+      }
+      .app-note h3 { font-size: 1.05rem; font-weight: 700; }
+      .app-note p { margin-top: 6px; color: var(--ink-soft); font-size: 0.98rem; }
+      .app-note p strong { color: var(--ink); }
+
+      /* Duas plataformas */
+      .platforms {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .platform-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+      }
+      .platform-card .platform-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .platform-badge {
+        flex: none;
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        background: var(--ink);
+        color: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: 1.15rem;
+        line-height: 1;
+      }
+      .platform-badge-minute { background: var(--gold-strong); color: #fff; }
+      .platform-card h3 { font-size: 1.25rem; font-weight: 800; }
+      .platform-card .platform-role {
+        font-weight: 700;
+        color: var(--ink);
+        margin-top: 14px;
+        font-size: 1rem;
+      }
+      .platform-card p { margin-top: 8px; color: var(--ink-soft); font-size: 0.98rem; }
+      .platform-card p strong { color: var(--ink); }
+      .platform-card ul { list-style: none; margin: 12px 0 0; padding: 0; }
+      .platform-card li {
+        display: flex;
+        gap: 10px;
+        padding: 6px 0;
+        align-items: flex-start;
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+      }
+      .platform-card li strong { color: var(--ink); }
+      .platform-card svg { flex: none; margin-top: 4px; }
+      .code-alert {
+        margin-top: 16px;
+        background: var(--gold-soft);
+        border-radius: var(--radius);
+        padding: 24px 26px;
+      }
+      .code-alert h3 { font-size: 1.15rem; font-weight: 700; }
+      .code-alert p { margin-top: 8px; color: var(--ink-soft); font-size: 0.98rem; }
+      .code-alert p strong { color: var(--ink); }
+      .code-compare {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .code-box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px 18px;
+      }
+      .code-box .code-label {
+        font-family: "Archivo", sans-serif;
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: var(--ink);
+      }
+      .code-box p { margin-top: 6px; font-size: 0.95rem; }
+      .link-steps {
+        margin-top: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px 26px;
+      }
+      .link-steps h3 { font-size: 1.1rem; font-weight: 700; }
+      .link-steps ol {
+        margin: 14px 0 0;
+        padding: 0 0 0 22px;
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+      }
+      .link-steps ol li { padding: 5px 0; }
+      .link-steps ol li strong { color: var(--ink); }
+
+      /* O que precisa / pagamento */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 28px;
+      }
+      .panel {
+        border-radius: var(--radius);
+        padding: 26px;
+      }
+      .panel-need { background: var(--surface); border: 1px solid var(--line); }
+      .panel-pay { background: var(--gold-soft); border: 1px solid transparent; }
+      .panel h3 { font-size: 1.2rem; font-weight: 700; }
+      .check-list { list-style: none; margin: 16px 0 0; padding: 0; }
+      .check-list li {
+        display: flex;
+        gap: 10px;
+        padding: 7px 0;
+        align-items: flex-start;
+      }
+      .check-list svg { flex: none; margin-top: 4px; }
+      .panel-pay .big {
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: 2rem;
+        color: var(--gold-strong);
+        margin-top: 12px;
+        line-height: 1.1;
+      }
+      .panel-pay p { margin-top: 10px; color: var(--ink-soft); }
+      .panel-pay p strong { color: var(--ink); }
+
+      /* Boas práticas */
+      .frame-box {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .frame-col {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+      .frame-col h3 { font-size: 1.05rem; font-weight: 700; }
+      .frame-col ul { list-style: none; margin: 14px 0 0; padding: 0; }
+      .frame-col li {
+        display: flex;
+        gap: 10px;
+        padding: 6px 0;
+        align-items: flex-start;
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+      }
+      .frame-col li strong { color: var(--ink); }
+      .frame-col svg { flex: none; margin-top: 4px; }
+      .tips-grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .tip {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+      .tip h3 { font-size: 1.05rem; font-weight: 700; }
+      .tip p { margin-top: 8px; color: var(--ink-soft); font-size: 0.98rem; }
+      .before-send {
+        margin-top: 16px;
+        background: var(--gold-soft);
+        border-radius: var(--radius);
+        padding: 24px 26px;
+      }
+      .before-send h3 { font-size: 1.1rem; font-weight: 700; }
+      .before-send p { margin-top: 8px; color: var(--ink-soft); font-size: 0.98rem; }
+      .before-send p strong { color: var(--ink); }
+      .before-send .check-list li { color: var(--ink-soft); font-size: 0.98rem; }
+      .before-send .check-list li strong { color: var(--ink); }
+
+      /* Regras-chave da Hub */
+      .key-rules {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .key-rule {
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: var(--radius);
+        padding: 20px 22px;
+      }
+      .key-rule .big {
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: 1.55rem;
+        line-height: 1.1;
+        color: var(--gold);
+      }
+      .key-rule p { margin-top: 8px; font-size: 0.95rem; opacity: 0.88; }
+      .key-rule p strong { opacity: 1; }
+
+      /* Checklist antes de gravar */
+      .prep-box {
+        margin-top: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px 26px;
+      }
+      .prep-box h3 { font-size: 1.1rem; font-weight: 700; }
+      .prep-box > p { margin-top: 8px; color: var(--ink-soft); font-size: 0.98rem; }
+      .prep-cols {
+        margin-top: 8px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 32px;
+      }
+      .prep-cols .check-list li { color: var(--ink-soft); font-size: 0.98rem; }
+      .prep-cols .check-list li strong { color: var(--ink); }
+
+      .confirm-note {
+        margin-top: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px 22px;
+      }
+      .confirm-note h3 { font-size: 1.05rem; font-weight: 700; }
+      .confirm-note p { margin-top: 8px; color: var(--ink-soft); font-size: 0.98rem; }
+      .confirm-note p strong { color: var(--ink); }
+      .sources-note {
+        margin-top: 16px;
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+        max-width: 760px;
+      }
+
+      /* FAQ */
+      .faq { margin-top: 24px; max-width: 760px; }
+      .faq details {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        margin-bottom: 10px;
+      }
+      .faq summary {
+        cursor: pointer;
+        list-style: none;
+        padding: 16px 20px;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-family: "Archivo", sans-serif;
+        font-weight: 600;
+        font-size: 1.02rem;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary .chev { flex: none; transition: transform 0.2s ease; color: var(--slate); }
+      .faq details[open ] summary .chev { transform: rotate(180deg); }
+      @media (prefers-reduced-motion: reduce) {
+        .faq summary .chev { transition: none; }
+      }
+      .faq .answer { padding: 0 20px 18px; color: var(--ink-soft); }
+
+      /* Fechamento */
+      .closing {
+        padding: 48px 0 64px;
+      }
+      .closing-box {
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: 18px;
+        padding: clamp(26px, 5vw, 44px);
+      }
+      .closing-box h2 { font-size: clamp(1.4rem, 3.2vw, 1.9rem); font-weight: 700; max-width: 22em; }
+      .closing-box p { margin-top: 12px; opacity: 0.82; max-width: 36em; }
+      .closing-box .value {
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        color: var(--gold);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 22px 0 34px;
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+      }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width: 760px) {
+        .hero { padding: 32px 0 30px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+        .hero-photos { min-height: 300px; max-width: 420px; }
+        .mod-list, .two-col, .frame-box, .tips-grid, .key-rules, .prep-cols, .platforms, .code-compare { grid-template-columns: 1fr; }
+        .steps { grid-template-columns: 1fr 1fr; }
+        section { padding: 34px 0; }
+      }
+      @media (max-width: 430px) {
+        .steps { grid-template-columns: 1fr; }
+        .hero-photos { min-height: 270px; }
+        .photo-tag { max-width: 180px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- Hero -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1>Grave seu dia a dia para treinar IA</h1>
+            <p class="lead">
+              Sistemas de inteligência artificial aprendem observando como as pessoas fazem tarefas reais.
+              As gravações são feitas por você, na sua rotina, com o celular preso a um suporte leve na cabeça —
+              a câmera registra a tarefa do seu ponto de vista. São duas plataformas: o
+              <strong>Hub</strong>, onde você se cadastra e gerencia os seus ganhos, e o
+              <strong>aplicativo da Minute</strong>, que você baixa no celular para fazer e enviar as gravações.
+            </p>
+            <div class="pay">
+              <span class="value">Até R$ 60,00</span>
+              <span class="label">por hora de gravação, conforme a modalidade</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#modalidades">Ver as modalidades</a>
+              <a class="btn btn-ghost" href="#como-funciona">Como funciona</a>
+            </div>
+          </div>
+          <div class="hero-photos" aria-hidden="false">
+            <img class="photo-main" src="data:image/jpeg;base64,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" alt="Homem com o celular preso a um suporte na cabeça, lavando um carro" width="330" height="330" />
+            <img class="photo-second" src="data:image/jpeg;base64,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" alt="Mulher com o celular preso a um suporte na cabeça, estendendo toalhas no varal" width="236" height="272" loading="lazy" />
+            <div class="photo-tag">
+              <strong>Ponto de vista</strong>
+              A câmera fica na cabeça e filma suas mãos e a tarefa.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- O que é -->
+      <section aria-labelledby="oque-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="oque-titulo">Por que gravar tarefas comuns?</h2>
+            <p>
+              Para uma IA aprender a reconhecer e entender ações do mundo real — como limpar uma superfície,
+              dobrar uma roupa ou preparar um alimento — ela precisa de muitos exemplos filmados de pessoas
+              fazendo essas tarefas de verdade. É esse material que as gravações fornecem: vídeos em primeira
+              pessoa de atividades do dia a dia, do trabalho e de hobbies.
+            </p>
+            <p style="margin-top:12px;">
+              Você não precisa atuar nem seguir um roteiro. O valor da gravação está justamente em mostrar a
+              tarefa sendo feita do jeito natural, como ela acontece na sua rotina.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modalidades -->
+      <section id="modalidades" aria-labelledby="modalidades-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="modalidades-titulo">Modalidades de gravação</h2>
+            <p>São diversas modalidades. Você grava aquilo que já faz parte do seu dia — em casa, no trabalho ou em um hobby.</p>
+          </div>
+          <div class="mod-list">
+            <article class="mod">
+              <h3>Limpeza e tarefas de casa</h3>
+              <p>A organização e a limpeza dos ambientes da casa, registradas enquanto você faz o serviço normalmente.</p>
+              <div class="examples" aria-label="Exemplos">
+                <span>Lavar louça</span><span>Varrer e passar pano</span><span>Organizar armários</span><span>Estender roupa</span>
+              </div>
+            </article>
+            <article class="mod">
+              <h3>Culinária e rotina na cozinha</h3>
+              <p>O preparo de refeições e as tarefas da cozinha, do início ao fim do processo.</p>
+              <div class="examples" aria-label="Exemplos">
+                <span>Preparar refeições</span><span>Cortar e temperar</span><span>Montar pratos</span><span>Lavar e guardar utensílios</span>
+              </div>
+            </article>
+            <article class="mod">
+              <h3>Atividades profissionais</h3>
+              <p>Tarefas do seu trabalho ou ofício, filmadas durante a execução real do serviço.</p>
+              <div class="examples" aria-label="Exemplos">
+                <span>Lavar carros</span><span>Serviços e reparos</span><span>Atendimento e produção</span>
+              </div>
+            </article>
+            <article class="mod">
+              <h3>Hobbies e outras tarefas do dia a dia</h3>
+              <p>Atividades que você já pratica por gosto ou por necessidade também podem ser gravadas.</p>
+              <div class="examples" aria-label="Exemplos">
+                <span>Jardinagem</span><span>Artesanato</span><span>Cuidados com pets</span><span>Montagens e consertos</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Como funciona -->
+      <section id="como-funciona" aria-labelledby="como-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="como-titulo">Como funciona</h2>
+            <p>Sem estúdio, sem equipe de filmagem e sem horário fixo. O processo foi pensado para caber na sua rotina — e usa <strong>duas plataformas diferentes</strong>: primeiro você se cadastra no <strong>Hub</strong>, depois vincula o <strong>Minute</strong> para gravar.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <div class="num">1</div>
+              <h3>Cadastre-se no Hub</h3>
+              <p>Faça primeiro o seu cadastro no Hub. É lá que você acompanha tarefas, estatísticas e os seus ganhos.</p>
+            </li>
+            <li>
+              <div class="num">2</div>
+              <h3>Pegue seu código do Minute no Hub</h3>
+              <p>Dentro do Hub, na tela “Vincule sua conta do Minute”, aparece um <strong>novo código de convite, só para o Minute</strong>. É esse código que você vai usar no passo seguinte — ele é diferente do código do Hub.</p>
+            </li>
+            <li>
+              <div class="num">3</div>
+              <h3>Baixe o Minute e cadastre-se com esse código</h3>
+              <p>Baixe o aplicativo da Minute e entre ou cadastre-se usando <strong>exatamente o mesmo e-mail do Hub</strong> e <strong>o código do Minute mostrado no Hub</strong>. É assim que as duas contas se vinculam.</p>
+            </li>
+            <li>
+              <div class="num">4</div>
+              <h3>Grave no Minute e acompanhe no Hub</h3>
+              <p>Prenda o celular no suporte de cabeça e grave a tarefa pelo Minute, do início ao fim. Depois, acompanhe suas estatísticas e seus ganhos no Hub. O pagamento é por hora de gravação, até R$ 60,00.</p>
+            </li>
+          </ol>
+          <div class="app-note">
+            <div class="app-badge" aria-hidden="true">M.</div>
+            <div>
+              <h3>As gravações são feitas pelo aplicativo da Minute</h3>
+              <p>Para poder gravar, <strong>é necessário baixar o aplicativo da Minute</strong> no seu celular. Sem o app instalado e o cadastro feito nele — com o mesmo e-mail do Hub e com o código do Minute gerado no Hub — não é possível iniciar as gravações. A câmera comum do celular não substitui o aplicativo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Duas plataformas: Hub e Minute -->
+      <section id="duas-plataformas" aria-labelledby="plataformas-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="plataformas-titulo">São duas plataformas: Hub e Minute</h2>
+            <p>
+              Este é o ponto que mais confunde quem está começando: <strong>Hub e Minute não são a mesma coisa</strong>.
+              São duas plataformas diferentes, com funções diferentes — e você precisa das duas, vinculadas uma à outra.
+            </p>
+          </div>
+
+          <div class="platforms">
+            <article class="platform-card">
+              <div class="platform-head">
+                <div class="platform-badge" aria-hidden="true">H</div>
+                <h3>Hub</h3>
+              </div>
+              <p class="platform-role">Onde você gerencia os seus ganhos</p>
+              <p>O Hub é a sua conta principal. É nele que você se cadastra primeiro e onde acompanha o trabalho depois de gravar.</p>
+              <ul>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Cadastro principal</strong> — é o primeiro cadastro que você faz.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Ganhos e estatísticas</strong> — acompanhe quanto você já ganhou, suas gravações e seus bônus.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>É no Hub que aparece o seu código do Minute</strong> — na tela “Vincule sua conta do Minute”.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="platform-card">
+              <div class="platform-head">
+                <div class="platform-badge platform-badge-minute" aria-hidden="true">M.</div>
+                <h3>Minute</h3>
+              </div>
+              <p class="platform-role">Onde você faz as gravações</p>
+              <p>O Minute é o aplicativo de gravação, instalado no celular. É por ele que você grava e envia os vídeos das tarefas.</p>
+              <ul>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Gravação das tarefas</strong> — você grava e envia os vídeos pelo app, não pela câmera comum do celular.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Cadastro separado</strong> — o cadastro do Minute é feito depois do Hub, dentro do aplicativo.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Mesmo e-mail do Hub</strong> — use exatamente o mesmo e-mail nos dois, senão as contas não se vinculam.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="code-alert">
+            <h3>Atenção: são dois códigos diferentes — não confunda</h3>
+            <p>
+              Depois que você se cadastra no Hub e vai para o Minute, <strong>o código muda</strong>.
+              O código que vale para o cadastro no Minute <strong>não é o código do Hub</strong>.
+            </p>
+            <div class="code-compare">
+              <div class="code-box">
+                <div class="code-label">Código do Hub</div>
+                <p>É o código/link ligado ao seu cadastro no Hub. Ele serve para o Hub — <strong>não use ele no Minute</strong>.</p>
+              </div>
+              <div class="code-box">
+                <div class="code-label">Código do Minute — é este que você usa</div>
+                <p>É o <strong>novo código de convite que aparece dentro do Hub</strong>, na tela “Vincule sua conta do Minute”, junto com o seu e-mail. É exatamente esse código — o daquela tela — que você deve digitar ao se cadastrar no Minute.</p>
+              </div>
+            </div>
+            <p style="margin-top:14px;">
+              Cada pessoa tem o seu próprio código do Minute gerado no Hub. Copie o código que aparece na <strong>sua</strong> tela do Hub, sem trocar nenhum caractere, e use-o no Minute.
+              Se você usar outro código, ou um e-mail diferente do Hub, a conta do Minute não vincula e suas gravações e estatísticas podem não aparecer no Hub.
+            </p>
+          </div>
+
+          <div class="link-steps">
+            <h3>Como vincular as duas contas, na ordem certa</h3>
+            <ol>
+              <li><strong>Cadastre-se primeiro no Hub</strong> e entre na sua conta.</li>
+              <li><strong>Abra a área de treino no Hub</strong> e localize a tela <strong>“Vincule sua conta do Minute”</strong>. Nela o Hub mostra o seu e-mail e o seu código de convite do Minute.</li>
+              <li><strong>Baixe o aplicativo da Minute</strong> no seu celular.</li>
+              <li><strong>Entre ou cadastre-se no Minute</strong> usando <strong>exatamente o mesmo e-mail do Hub</strong> e <strong>esse código do Minute mostrado no Hub</strong>.</li>
+              <li><strong>Pronto: as contas ficam vinculadas.</strong> Você grava pelo Minute e suas estatísticas e ganhos são desbloqueados e acompanhados no Hub.</li>
+            </ol>
+            <p style="margin-top:12px; color: var(--ink-soft); font-size: 0.98rem;">
+              Já tem uma conta do Minute com outro e-mail? Altere o e-mail no app do Minute ou altere o seu e-mail no Hub para que os dois fiquem iguais — os dois precisam ser exatamente o mesmo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Boas práticas -->
+      <section id="boas-praticas" aria-labelledby="boas-praticas-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="boas-praticas-titulo">Boas práticas de gravação</h2>
+            <p>
+              A maioria das gravações recusadas de quem está começando não é recusada pela tarefa em si,
+              e sim por detalhes de enquadramento e de execução que dá para corrigir antes de gravar.
+              Vale gastar dois minutos ajustando e testando — isso evita perder uma hora inteira de gravação.
+              As regras abaixo seguem os <strong>padrões oficiais de gravação da Hub</strong> e os motivos de
+              recusa mais relatados em guias e relatos de quem grava esse tipo de vídeo.
+            </p>
+          </div>
+
+          <div class="key-rules">
+            <div class="key-rule">
+              <div class="big">± 45° para baixo</div>
+              <p>Celular na testa, na altura dos olhos, <strong>deitado (na horizontal)</strong> e inclinado cerca de 45° para baixo, na direção das mãos. Se você só vê a parede, está alto demais. <em>(Hub — Padrões de gravação)</em></p>
+            </div>
+            <div class="key-rule">
+              <div class="big">Mãos fora &gt; 10% = recusa</div>
+              <p>Na Hub, se as mãos ficarem <strong>fora do quadro por mais de 10% do tempo</strong>, a gravação é recusada. Pelo menos uma mão ou o pulso precisa estar à vista. <em>(Hub — Padrões de gravação)</em></p>
+            </div>
+            <div class="key-rule">
+              <div class="big">Motivo nº 1 de recusa</div>
+              <p>Em uma análise de cerca de 2.700 clipes recusados (77 h) feita pela Mindkosh, <strong>45% caíram por mãos fora do quadro</strong> e 34% por tarefa errada ou sem utilidade — é uma amostra de uma empresa, não uma estatística de todas as plataformas, mas mostra onde o iniciante mais perde gravações.</p>
+            </div>
+          </div>
+
+          <div class="frame-box">
+            <div class="frame-col">
+              <h3>O que precisa aparecer</h3>
+              <ul>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Seus braços e suas mãos</strong> — os dois braços devem aparecer no quadro enquanto você trabalha, não só as pontas dos dedos.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>A tarefa e os objetos</strong> — aquilo que você está limpando, cortando, montando ou consertando, bem no centro da imagem.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>O processo inteiro</strong> — do começo ao fim da tarefa, sem cortar as partes principais.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>As mãos ao pegar, segurar e soltar</strong> — é justamente nesses momentos que as mãos mais saem do quadro sem a pessoa perceber. Mantenha mãos e objetos no centro da imagem.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>O resultado final</strong> — termine a tarefa e deixe o resultado visível por alguns segundos antes de parar de gravar.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="frame-col">
+              <h3>O que não deve aparecer</h3>
+              <ul>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#54687a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Seu queixo e seu rosto</strong> — se o queixo aparece na parte de baixo do vídeo, a câmera está apontada alto demais.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#54687a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Imagem só das mãos, de muito perto</strong> — sem mostrar os braços, não dá para entender o movimento completo da tarefa.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#54687a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Teto, parede ou o ambiente vazio</strong> — isso acontece quando você levanta a cabeça e a câmera sai da tarefa.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#54687a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Lente tapada</strong> — cabelo na frente da lente, a tira do suporte cobrindo parte da câmera ou dedos nas bordas da imagem.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#54687a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Rostos de outras pessoas e crianças</strong> — inclusive em reflexos de espelhos, portas de forno, janelas e telas apagadas, e em fotos penduradas na parede. Menores de 18 anos não podem aparecer nem ser ouvidos: se uma criança entrar no cômodo, pare a gravação.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#54687a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Documentos e dados pessoais legíveis</strong> — cartas, contas, cartões, senhas, placas de carro, endereços e telas com nomes, números ou mensagens em destaque.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tips-grid">
+            <article class="tip">
+              <h3>1. Faça um teste curto antes</h3>
+              <p>Grave de 10 a 30 segundos parado onde você vai trabalhar, fazendo um movimento normal da tarefa. Pare e assista: confira se as duas mãos aparecem no centro do quadro ao pegar, segurar e soltar objetos, se a borda da pia ou da bancada aparece na parte de cima da imagem e se não aparecem nariz, boca ou queixo. Ajuste o ângulo <strong>antes</strong> de começar — ajustar no meio da tarefa é outro motivo frequente de ter que regravar. O ângulo exato varia entre plataformas (a Hub indica cerca de 45°; outros guias falam em 15° a 30°): quem decide é o teste assistido.</p>
+            </article>
+            <article class="tip">
+              <h3>2. Incline a câmera para a tarefa</h3>
+              <p>Deixe o celular inclinado para baixo, na direção das suas mãos (na Hub, cerca de 45°). Durante a gravação, mantenha o olhar na tarefa, e não para frente: é o movimento da sua cabeça que comanda o enquadramento. Nem perto demais — só as mãos enchendo a tela perde o contexto — nem longe demais, olhando para o cômodo.</p>
+            </article>
+            <article class="tip">
+              <h3>3. Prenda bem o suporte e mova-se devagar</h3>
+              <p>Coloque a faixa e ajuste o suporte <strong>antes</strong> de apertar gravar — não grave você colocando ou ajustando o suporte. Aperte bem para o celular não balançar nem mudar de ângulo no meio da tarefa: imagem tremendo, inclinada, de lado ou de cabeça para baixo é recusa rápida. Como a câmera fica na cabeça, cada movimento é ampliado: vire o <strong>corpo</strong> a partir da cintura em vez de só virar a cabeça, olhe primeiro e só depois vire a cabeça, e mova-se a cerca de metade da velocidade que parece normal — sem virar câmara lenta.</p>
+            </article>
+            <article class="tip">
+              <h3>4. Cuide da luz e da lente</h3>
+              <p>Grave em ambiente bem iluminado e acenda a luz do cômodo mesmo de dia. O erro de luz mais relatado é a <strong>contraluz</strong>: uma janela clara bem atrás da tarefa transforma suas mãos em silhueta, porque o celular ajusta a imagem para a janela. Vire-se de modo que a janela fique <strong>atrás de você</strong>, e a luz caia sobre as mãos. Evite também luz que pisca (flicker) e áreas totalmente brancas e estouradas. Limpe a lente com um pano macio antes de começar e prenda o cabelo para ele não cair na frente da câmera.</p>
+            </article>
+            <article class="tip">
+              <h3>5. Grave a tarefa completa, sem cortes</h3>
+              <p>Comece a gravar antes de iniciar e só pare depois de terminar. Evite pausar no meio, sair do lugar por muito tempo ou deixar a câmera filmando sem nenhuma tarefa acontecendo.</p>
+            </article>
+            <article class="tip">
+              <h3>6. Faça de forma natural</h3>
+              <p>Não precisa encenar, falar para a câmera ou acelerar o serviço. Trabalhe no seu ritmo normal, com as mãos livres o tempo todo — nada de segurar o celular com a mão em parte da gravação. Também não levante as mãos só para elas aparecerem, sem estarem trabalhando (as chamadas “mãos-zombie”): se a mão livre não está na tarefa, dê a ela uma função natural, como segurar a porta do armário ou a alça da panela. E se errar no meio, continue: não recomece — o erro e a segunda tentativa também são dados úteis.</p>
+            </article>
+            <article class="tip">
+              <h3>7. Grave na horizontal e com a lente aberta</h3>
+              <p>Na Hub, o celular vai <strong>deitado, na horizontal</strong> — vídeo na vertical é recusado. Celular na mão, no peito, no pescoço ou apoiado em tripé também é recusado: só vale o suporte de cabeça, na testa. Guias de gravação em primeira pessoa recomendam a lente ultra-wide, em <strong>0,5× ou 0,6×</strong>: em 1× ou mais, o quadro fecha e corta as mãos. Grave em velocidade normal, sem câmara lenta.</p>
+            </article>
+            <article class="tip">
+              <h3>8. Leia a tarefa inteira no app antes de gravar</h3>
+              <p>Confira a tarefa exata, a duração mínima e máxima, o catálogo certo (Casa ou Trabalho) e as instruções no fim da descrição da tarefa. Ler a duração por alto foi a primeira recusa relatada por mais de um iniciante, e gravar outra tarefa parecida — ou uma tarefa de casa na organização de Trabalho, e vice-versa — também recusa. Escolheu lavar louça, grave lavar louça, do início ao fim.</p>
+            </article>
+            <article class="tip">
+              <h3>9. Não grave sentado, parado ou repetindo o mesmo gesto</h3>
+              <p>Na Hub, gravar sentado, parado ou com pausas longas é motivo de recusa, e o tempo parado é cortado do pagamento. Também recusa repetir um único movimento sem propósito — por exemplo, limpar várias vezes um balcão que já está limpo — e repetir a mesma tarefa, do mesmo jeito e no mesmo lugar, várias vezes seguidas. Varie a tarefa, o cômodo e os objetos.</p>
+            </article>
+            <article class="tip">
+              <h3>10. Não edite nada — envie o arquivo como saiu do celular</h3>
+              <p><strong>Qualquer</strong> edição recusa a gravação: cortes, juntar trechos, acelerar ou desacelerar, filtros, correção de brilho ou cor, textos, adesivos e narração adicionada depois. Um vídeo editado é recusado mesmo que cada trecho dele passasse sozinho. Também nunca envie vídeo de outra pessoa, de banco de imagens, gerado por IA, o mesmo clipe duas vezes, nem grave filmando outra tela ou um vídeo antigo.</p>
+            </article>
+            <article class="tip">
+              <h3>11. Cuide do som — e leia se a tarefa pede narração</h3>
+              <p>Grave em ambiente calmo, com música, rádio e TV desligados, e deixe o celular em silêncio para notificações não aparecerem no meio da tarefa. Nos padrões oficiais da Hub, o áudio não é usado na análise — mas o ruído atrapalha a revisão. Atenção: <strong>alguns projetos pedem narração em voz alta</strong> (primeiro você faz a etapa, depois fala o que fez), enquanto as tarefas comuns são sem narração. Não presuma: leia o que a tarefa aberta no app pede.</p>
+            </article>
+            <article class="tip">
+              <h3>12. Proteja a privacidade — e a sua segurança</h3>
+              <p>Prefira gravar sozinho: tire do quadro documentos, cartas, cartões, telas ligadas e fotos de pessoas, e confira espelhos e portas de forno por reflexos do seu rosto ou de terceiros. No trabalho, só grave com autorização do responsável pelo local. E nunca grave dirigindo, nem faça um serviço para o qual você não tenha formação, autorização e equipamento de proteção — se a câmera atrapalhar a segurança, não grave.</p>
+            </article>
+          </div>
+
+          <div class="prep-box">
+            <h3>Checklist antes de apertar “gravar”</h3>
+            <p>Passe por cada item antes de começar. São dois minutos que salvam a gravação inteira:</p>
+            <div class="prep-cols">
+              <ul class="check-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Li a tarefa no app</strong> — tarefa exata, catálogo (Casa/Trabalho), duração mínima e máxima e se pede narração ou silêncio.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Consigo fazer a tarefa inteira agora</strong>, de pé, do início ao fim — com materiais e ferramentas já separados.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Celular carregado e com espaço livre</strong>, lente limpa e faixa bem presa, com o celular na testa, na horizontal e inclinado cerca de 45° para baixo.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Teste de 10 a 30 segundos gravado e assistido</strong> — mãos no centro do quadro, sem nariz, boca ou queixo, sem a parede enchendo a imagem.</span>
+                </li>
+              </ul>
+              <ul class="check-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Luz acesa e uniforme</strong>, com a janela atrás de mim — nunca atrás da tarefa.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Cômodo só para mim</strong> — sem crianças, sem outras pessoas ou vozes; espelhos, portas de forno e janelas conferidos por reflexos; telas apagadas ou afastadas.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Sem dados pessoais no quadro</strong> — nada de cartas, contas, documentos, cartões, senhas ou placas legíveis.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Ambiente calmo</strong> — música, rádio e TV desligados e celular em silêncio. No trabalho: autorização do responsável e equipamento de proteção, se a tarefa exigir.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="before-send">
+            <h3>Antes de enviar, assista à sua gravação inteira</h3>
+            <p>
+              Assista ao arquivo original, do começo ao fim — quase todas as recusas evitáveis aparecem nos
+              primeiros e nos últimos 10 segundos. Confira item por item:
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>Mãos visíveis quase o tempo todo e no meio do quadro</strong> — na Hub, fora do quadro por mais de 10% do tempo é recusa.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>Tarefa completa e certa</strong> — é a tarefa escolhida no app, começa antes de você começar, termina depois de você terminar e mostra o resultado final.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>Uma só tomada, sem edição</strong> — sem cortes, sem acelerar ou desacelerar, sem filtros e sem narração colocada depois.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>Ninguém mais aparece nem se ouve</strong> — sem crianças, sem rostos (nem em reflexos ou fotos na parede) e sem documentos, telas ou dados pessoais legíveis.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><strong>Formato certo</strong> — vídeo na horizontal, imagem reta e estável, luz suficiente e, se a tarefa pedia narração, a fala no idioma certo, depois de cada etapa.</span>
+              </li>
+            </ul>
+            <p>
+              Se algum item falhar, <strong>grave o clipe de novo</strong> — não tente corrigir com edição.
+              Conferir na hora é bem mais rápido do que descobrir depois que a gravação foi recusada.
+            </p>
+          </div>
+
+          <div class="confirm-note">
+            <h3>O que só dá para confirmar dentro do app</h3>
+            <p>
+              Algumas regras mudam conforme o projeto e a tarefa, e não deu para confirmá-las nas páginas
+              públicas: a <strong>duração exata (mínima e máxima)</strong> e a <strong>exigência de narração</strong> da tarefa
+              que você abriu, e se <strong>cozinhar com fogo, fogão ou forno</strong> é aceito nela — guias brasileiros
+              sobre a Hub relatam que é reprovado, mas as categorias oficiais da plataforma listam “cozinhar”
+              entre as tarefas. Na dúvida, vale o que a tarefa aberta no app mostrar. A revisão da Hub leva
+              até 48 horas e devolve um retorno sobre a gravação; o que fica fora dos padrões não é pago.
+            </p>
+          </div>
+
+          <p class="sources-note">
+            Fontes consultadas em 6 de dezembro de 2026: Hub — <a href="https://hubcapture.com/pt/padroes" target="_blank" rel="noopener">Padrões de gravação</a> e
+            <a href="https://hubcapture.com/how-it-works" target="_blank" rel="noopener">Como funciona</a>;
+            Mindkosh — <a href="https://mindkosh.com/blog/egocentric-data-collection/" target="_blank" rel="noopener">Egocentric Data Collection: A Beginner's Guide</a> e
+            <a href="https://mindkosh.com/blog/egocentric-data-quality-why-clips-get-rejected" target="_blank" rel="noopener">Egocentric Data Quality</a>;
+            QwestLab — <a href="https://www.qwestlab.com/contributors/how-to-record" target="_blank" rel="noopener">How to record</a>;
+            JumpTask — <a href="https://jumptask.io/pov-recording/" target="_blank" rel="noopener">Guia de gravação POV</a>;
+            Amelia — <a href="https://www.ameliachores.com/video-guidelines" target="_blank" rel="noopener">Diretrizes de vídeo</a>.
+            As regras quantificadas (± 45°, mãos fora por mais de 10%) são da Hub; dicas de outras plataformas foram marcadas como gerais no texto.
+          </p>
+        </div>
+      </section>
+
+      <!-- O que precisa + pagamento -->
+      <section aria-labelledby="precisa-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="precisa-titulo">O que você precisa e quanto paga</h2>
+          </div>
+          <div class="two-col">
+            <div class="panel panel-need">
+              <h3>Você só precisa de</h3>
+              <ul class="check-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Conta no Hub</strong> — é o cadastro principal, onde você gerencia seus ganhos. É lá que você pega o código do Minute para vincular as contas.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>O aplicativo da Minute</strong> instalado no celular — é necessário baixá-lo para poder fazer e enviar as gravações, usando o mesmo e-mail do Hub e o código do Minute gerado no Hub.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Um celular</strong> com câmera — o seu, sem equipamento profissional.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Um suporte leve de cabeça</strong> para manter as mãos livres durante a tarefa.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Tarefas reais para fazer</strong> — as da sua casa, do seu trabalho ou dos seus hobbies.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#a97e14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span><strong>Disponibilidade no seu ritmo</strong> — o trabalho é autônomo, sem horário fixo.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="panel panel-pay">
+              <h3>Pagamento por hora gravada</h3>
+              <div class="big">Até R$ 60,00/hora</div>
+              <p>
+                O valor é calculado <strong>por hora de gravação</strong> e varia conforme a modalidade escolhida,
+                chegando a <strong>R$ 60,00 por hora</strong>. Você decide quanto grava: quem define a quantidade
+                de horas é você, dentro da sua rotina.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section aria-labelledby="faq-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="faq-titulo">Perguntas frequentes</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>
+                Hub e Minute são a mesma plataforma?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="answer">Não. São duas plataformas diferentes e você precisa das duas. O Hub é onde você faz o cadastro principal e gerencia os seus ganhos, estatísticas e bônus. O Minute é o aplicativo onde você faz as gravações. Você grava pelo Minute e acompanha os resultados e os ganhos no Hub.</p>
+            </details>
+            <details>
+              <summary>
+                Qual código uso no cadastro do Minute? É o mesmo do Hub?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="answer">Não é o mesmo — são dois códigos diferentes. Depois de se cadastrar no Hub, abra no Hub a tela “Vincule sua conta do Minute”: lá aparece um novo código de convite, só para o Minute, junto com o seu e-mail. É esse código, o que aparece naquela tela do Hub, que você deve usar ao se cadastrar no Minute. Use também exatamente o mesmo e-mail do Hub no Minute, senão as contas não se vinculam.</p>
+            </details>
+            <details>
+              <summary>
+                Preciso baixar algum aplicativo para gravar?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="answer">Sim. É necessário baixar o aplicativo da Minute no seu celular para poder fazer as gravações. É pelo app que você grava e envia os vídeos. Mas atenção à ordem: primeiro cadastre-se no Hub, depois pegue no Hub, na tela “Vincule sua conta do Minute”, o código do Minute e o e-mail que devem ser usados no cadastro do Minute.</p>
+            </details>
+            <details>
+              <summary>
+                Preciso de experiência com gravação ou tecnologia?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="answer">Não. A gravação é feita com o seu próprio celular, preso a um suporte leve na cabeça, pelo aplicativo da Minute. Você só precisa executar a tarefa como já faz no dia a dia — o app cuida do registro.</p>
+            </details>
+            <details>
+              <summary>
+                Eu apareço no vídeo?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="answer">A câmera fica na sua cabeça e filma em primeira pessoa: o que aparece é o seu ponto de vista — principalmente suas mãos, os objetos e a tarefa sendo feita, como nas fotos desta página.</p>
+            </details>
+            <details>
+              <summary>
+                Preciso cumprir horário ou uma carga mínima?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="answer">Não. É um trabalho autônomo: você grava quando fizer sentido na sua rotina, nas tarefas que já realizaria de qualquer forma.</p>
+            </details>
+            <details>
+              <summary>
+                Quanto eu recebo pelas gravações?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="answer">O pagamento é por hora de gravação e depende da modalidade: os valores chegam a até R$ 60,00 por hora. Modalidades diferentes podem ter valores diferentes.</p>
+            </details>
+            <details>
+              <summary>
+                Por que uma gravação pode ser recusada?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="answer">O motivo mais comum é as mãos saírem do quadro — na Hub, mãos fora do quadro por mais de 10% do tempo já recusa. Também recusam com frequência: mostrar o queixo ou o rosto, câmera tremendo, inclinada ou com a lente tapada, vídeo na vertical, imagem escura ou em contraluz, tarefa incompleta, errada, encenada ou repetida, pausas longas ou gravar sentado, qualquer edição ou corte, e rostos de outras pessoas, crianças ou documentos e dados pessoais aparecendo. A seção de boas práticas desta página explica como evitar cada um deles.</p>
+            </details>
+            <details>
+              <summary>
+                Preciso narrar em voz alta o que estou fazendo?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="answer">Depende da tarefa. Nos padrões oficiais da Hub, o áudio não é usado na análise das gravações comuns — mesmo assim, grave em ambiente calmo, sem música ou TV alta, porque o ruído atrapalha a revisão. Alguns projetos, porém, pedem narração em voz alta: primeiro você faz a etapa, depois fala o que fez. Leia sempre o que a tarefa aberta no aplicativo pede antes de começar.</p>
+            </details>
+            <details>
+              <summary>
+                Posso cortar ou editar o vídeo antes de enviar?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="answer">Não. Qualquer edição recusa a gravação: cortes, juntar trechos, mudar a velocidade, filtros, ajustes de brilho ou cor e narração adicionada depois. Envie o arquivo exatamente como o celular salvou. Se algo saiu errado, o certo é gravar o clipe de novo.</p>
+            </details>
+            <details>
+              <summary>
+                Que tipo de tarefa pode ser gravada?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p class="answer">Tarefas comuns feitas com as mãos: limpeza e organização da casa, culinária, tarefas cotidianas, atividades profissionais e hobbies. A lista de modalidades desta página mostra os principais exemplos.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fechamento -->
+      <div class="closing">
+        <div class="wrap">
+          <div class="closing-box">
+            <h2>Suas tarefas de todo dia podem virar horas de gravação para treinar IA — a <span class="value">até R$ 60,00 por hora</span>.</h2>
+            <p>Com o seu celular, o cadastro no Hub para acompanhar seus ganhos, o aplicativo da Minute vinculado com o código gerado no Hub para gravar, um suporte leve na cabeça e o trabalho autônomo no seu próprio ritmo, você grava o que já faz: em casa, na cozinha, no trabalho ou no seu hobby.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        Gravações para treinamento de inteligência artificial · Trabalho autônomo · Pagamento por hora de gravação, até R$ 60,00 conforme a modalidade
+      </div>
+    </footer>
+  </body>
+</html>
