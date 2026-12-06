@@ -4,6 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var root = document.documentElement;
+          root.setAttribute("data-theme-preference", "auto");
+          root.setAttribute("data-theme", dark ? "dark" : "light");
+          root.style.colorScheme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" href="data:," />
     <title>Gravações para treinamento de IA — como funciona</title>
     <meta name="description" content="Entenda como funcionam as gravações do dia a dia usadas no treinamento de inteligência artificial: modalidades, o que você precisa e pagamento de até R$ 60,00 por hora." />
@@ -19,7 +30,9 @@
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
 
-      :root {
+      :root,
+      :root[data-theme="light"] {
+        color-scheme: light;
         --bg: #f2f5f4;
         --surface: #ffffff;
         --surface-2: #e7edeb;
@@ -32,8 +45,23 @@
         --slate: #54687a;
         --radius: 14px;
       }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0e161c;
+        --surface: #16222b;
+        --surface-2: #1d2c37;
+        --ink: #e9efec;
+        --ink-soft: #a9bab2;
+        --line: #2b3d47;
+        --gold: #d9ab3c;
+        --gold-strong: #e5ba55;
+        --gold-soft: #3a2f14;
+        --slate: #93a9ba;
+      }
+      /* Sem JavaScript, segue o tema do dispositivo */
       @media (prefers-color-scheme: dark) {
-        :root {
+        :root:not([data-theme]) {
+          color-scheme: dark;
           --bg: #0e161c;
           --surface: #16222b;
           --surface-2: #1d2c37;
@@ -77,9 +105,71 @@
         padding: 0 20px;
       }
 
+      /* ---------- Tema claro / escuro ---------- */
+      .theme-bar {
+        padding: 16px 0 0;
+      }
+      .theme-bar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .theme-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .theme-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 3px;
+      }
+      .theme-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 6px 12px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink-soft);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .theme-option svg { flex: none; }
+      .theme-option:hover { color: var(--ink); }
+      .theme-option[aria-pressed="true"] {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 4px rgba(21, 38, 48, 0.16);
+      }
+      :root[data-theme="dark"] .theme-option[aria-pressed="true"] {
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      }
+      .theme-option:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        body, .mod, .steps li, .platform-card, .code-box, .link-steps, .panel, .frame-col, .tip, .prep-box, .confirm-note, .faq details, .photo-tag, .theme-switch, .theme-option {
+          transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+      }
+
       /* ---------- Hero ---------- */
       .hero {
-        padding: 48px 0 40px;
+        padding: 28px 0 40px;
       }
       .hero-grid {
         display: grid;
@@ -566,7 +656,9 @@
 
       /* ---------- Mobile ---------- */
       @media (max-width: 760px) {
-        .hero { padding: 32px 0 30px; }
+        .theme-bar-inner { justify-content: space-between; }
+        .theme-option { padding: 6px 10px; font-size: 0.85rem; }
+        .hero { padding: 22px 0 30px; }
         .hero-grid { grid-template-columns: 1fr; gap: 30px; }
         .hero-photos { min-height: 300px; max-width: 420px; }
         .mod-list, .two-col, .frame-box, .tips-grid, .key-rules, .prep-cols, .platforms, .code-compare { grid-template-columns: 1fr; }
@@ -581,6 +673,25 @@
     </style>
   </head>
   <body>
+    <div class="theme-bar">
+      <div class="wrap theme-bar-inner">
+        <span class="theme-label" id="theme-label">Tema</span>
+        <div class="theme-switch" role="group" aria-labelledby="theme-label">
+          <button type="button" class="theme-option" data-theme-choice="auto" aria-pressed="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Automático
+          </button>
+          <button type="button" class="theme-option" data-theme-choice="light" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Claro
+          </button>
+          <button type="button" class="theme-option" data-theme-choice="dark" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Escuro
+          </button>
+        </div>
+      </div>
+    </div>
     <main>
       <!-- Hero -->
       <div class="hero">
@@ -1201,5 +1312,45 @@
         Gravações para treinamento de inteligência artificial · Trabalho autônomo · Pagamento por hora de gravação, até R$ 60,00 conforme a modalidade
       </div>
     </footer>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-choice]"));
+        var media = window.matchMedia("(prefers-color-scheme: dark)");
+        var preference = "auto";
+
+        function systemTheme() {
+          return media.matches ? "dark" : "light";
+        }
+        function resolvedTheme() {
+          return preference === "auto" ? systemTheme() : preference;
+        }
+        function render() {
+          var theme = resolvedTheme();
+          root.setAttribute("data-theme-preference", preference);
+          root.setAttribute("data-theme", theme);
+          root.style.colorScheme = theme;
+          buttons.forEach(function (btn) {
+            var active = btn.getAttribute("data-theme-choice") === preference;
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            preference = btn.getAttribute("data-theme-choice") || "auto";
+            render();
+          });
+        });
+        function onSystemChange() {
+          if (preference === "auto") render();
+        }
+        if (typeof media.addEventListener === "function") {
+          media.addEventListener("change", onSystemChange);
+        } else if (typeof media.addListener === "function") {
+          media.addListener(onSystemChange);
+        }
+        render();
+      })();
+    </script>
   </body>
 </html>
